@@ -117,7 +117,7 @@ export function Demo() {
         >
           Refresh
         </button>
-        <span role="status">
+        <output>
           {state.refreshing && state.scenario === scenario ? (
             <>
               <Spinner /> Refreshing
@@ -125,7 +125,7 @@ export function Demo() {
           ) : (
             ''
           )}
-        </span>
+        </output>
       </div>
       {scenario === 'disabled' ? (
         <p>Choose a response to start the request.</p>

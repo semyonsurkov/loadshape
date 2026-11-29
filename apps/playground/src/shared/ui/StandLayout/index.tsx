@@ -55,6 +55,7 @@ export function StandLayout({
       <PreviewControls allowTextLength={allowTextLength} />
       <div
         className={styles.content}
+        // oxlint-disable-next-line eslint-js/no-restricted-syntax -- The preview width comes from the viewport control.
         style={width === 'full' ? undefined : { maxWidth: `${width}px` }}
         aria-busy={(isBusyRegion && isLoading) || undefined}
       >

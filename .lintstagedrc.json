@@ -1,0 +1,5 @@
+{
+  "*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}": ["oxlint --deny-warnings", "prettier --check"],
+  "*.css": ["stylelint", "prettier --check"],
+  "!(*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,css})": "prettier --check --ignore-unknown"
+}

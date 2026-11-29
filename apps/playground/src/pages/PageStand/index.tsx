@@ -28,9 +28,7 @@ export function PageStand() {
               <ProfileCard profile={profile} />
             </aside>
             <main id="feed" className={styles.feed}>
-              <Skeleton.Static render={<h2 className={styles.section_title} />}>
-                Recent posts
-              </Skeleton.Static>
+              <Skeleton.Static render={<h2 className={styles.section_title}>Recent posts</h2>} />
               {posts.map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}

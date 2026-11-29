@@ -1,0 +1,11 @@
+assert_lefthook_installed: true
+
+pre-commit:
+  jobs:
+    - name: staged
+      run: pnpm lint:staged
+
+pre-push:
+  jobs:
+    - name: check
+      run: pnpm check

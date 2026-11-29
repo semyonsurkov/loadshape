@@ -41,7 +41,7 @@ export function App() {
         >
           Refresh
         </button>
-        <span role="status">
+        <output>
           {query.isFetching && !loading ? (
             <>
               <Spinner /> Refreshing
@@ -49,7 +49,7 @@ export function App() {
           ) : (
             ''
           )}
-        </span>
+        </output>
       </div>
       {enabled && query.isRefetchError && (
         <p role="alert">Refresh failed. Showing the previous data.</p>

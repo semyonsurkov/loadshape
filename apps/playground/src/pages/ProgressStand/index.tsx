@@ -55,6 +55,7 @@ export function ProgressStand() {
 
       <div
         className={styles.preview}
+        // oxlint-disable-next-line eslint-js/no-restricted-syntax -- The preview width comes from the viewport control.
         style={width === 'full' ? undefined : { maxWidth: `${width}px` }}
       >
         <section className={styles.example} aria-labelledby="progress-example">
@@ -62,9 +63,9 @@ export function ProgressStand() {
           <div className={styles.track}>
             <RouteProgress key={destination} pending={pending} className={styles.inline_progress} />
           </div>
-          <p role="status" className={styles.status}>
+          <output className={styles.status}>
             {pending ? 'Loading the next page' : 'Navigation complete'}
-          </p>
+          </output>
         </section>
 
         <section className={styles.destination} aria-busy={pending || undefined}>

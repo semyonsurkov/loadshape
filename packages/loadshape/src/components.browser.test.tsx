@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import type { CSSProperties } from 'react';
 import { expect, test } from 'vitest';
 import { page } from 'vitest/browser';
 import { Root } from './skeleton/Root';
@@ -11,19 +10,14 @@ import './styles.css';
  * и её высота расходится с загруженным состоянием. Это описано в styles.css; для проверки
  * геометрии кнопка должна быть оформлена как в проекте.
  */
-const BUTTON_STYLE: CSSProperties = {
-  padding: '8px 16px',
-  border: 0,
-  background: 'black',
-  color: 'white',
-};
+import testStyles from './components.browser.module.css';
 
 const CONTENT_INSET = 32;
 
 test('blocks focus while loading and releases it after load', () => {
   const view = render(
     <Root loading>
-      <button type="button" style={BUTTON_STYLE}>
+      <button type="button" className={testStyles.action}>
         Action
       </button>
     </Root>,
@@ -35,7 +29,7 @@ test('blocks focus while loading and releases it after load', () => {
 
   view.rerender(
     <Root loading={false}>
-      <button type="button" style={BUTTON_STYLE}>
+      <button type="button" className={testStyles.action}>
         Action
       </button>
     </Root>,
@@ -56,13 +50,16 @@ test.each([375, 768, 1440])('keeps content geometry at %ipx', async (width) => {
       <h2>Heading</h2>
       <p>Text long enough to wrap onto several lines inside the measured container.</p>
       <Static>Known label</Static>
-      <button type="button" style={BUTTON_STYLE}>
+      <button type="button" className={testStyles.action}>
         Action
       </button>
     </Root>
   );
 
-  const view = render(<div style={{ width: contentWidth }}>{content}</div>);
+  const view = render(
+    // oxlint-disable-next-line eslint-js/no-restricted-syntax -- The test computes the container width from the viewport.
+    <div style={{ width: contentWidth }}>{content}</div>,
+  );
 
   expect(screen.getByTestId('root').getBoundingClientRect().width).toBeCloseTo(contentWidth, 0);
 
@@ -84,12 +81,13 @@ test.each([375, 768, 1440])('keeps content geometry at %ipx', async (width) => {
 
   const before = measure();
   view.rerender(
+    // oxlint-disable-next-line eslint-js/no-restricted-syntax -- Keep the measured width identical between loading states.
     <div style={{ width: contentWidth }}>
       <Root loading={false} data-testid="root">
         <h2>Heading</h2>
         <p>Text long enough to wrap onto several lines inside the measured container.</p>
         <Static>Known label</Static>
-        <button type="button" style={BUTTON_STYLE}>
+        <button type="button" className={testStyles.action}>
           Action
         </button>
       </Root>

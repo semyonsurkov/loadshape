@@ -16,11 +16,7 @@ test('marks its contents as static and keeps them out of the skeleton', () => {
 test('renders a custom element, merges props and forwards the ref', () => {
   const ref = createRef<HTMLElement>();
 
-  render(
-    <Static ref={ref} render={<h2 className="title" />} id="heading">
-      Static
-    </Static>,
-  );
+  render(<Static ref={ref} render={<h2 className="title">Static</h2>} id="heading" />);
 
   const heading = screen.getByRole('heading', { name: 'Static' });
 

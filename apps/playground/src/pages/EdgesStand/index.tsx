@@ -21,16 +21,20 @@ export function EdgesStand() {
             </p>
             <Skeleton.Root
               loading={isLoading}
-              render={<button className={styles.action} type="button" />}
-            >
-              Buy for $12.80
-            </Skeleton.Root>
+              render={
+                <button className={styles.action} type="button">
+                  Buy for $12.80
+                </button>
+              }
+            />
             <Skeleton.Root
               loading={isLoading}
-              render={<button className={styles.action} type="button" />}
-            >
-              <Skeleton.Static>Cancel</Skeleton.Static>
-            </Skeleton.Root>
+              render={
+                <button className={styles.action} type="button">
+                  <Skeleton.Static>Cancel</Skeleton.Static>
+                </button>
+              }
+            />
           </section>
 
           <Skeleton.Root loading={isLoading} render={<section className={styles.case} />}>

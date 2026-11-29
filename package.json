@@ -10,16 +10,23 @@
     "test": "pnpm --filter loadshape test",
     "test:browser": "pnpm --filter loadshape test:browser",
     "test:all": "pnpm --filter loadshape test:all",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "lint:css": "stylelint \"**/*.css\" --ignore-path .gitignore",
+    "lint:staged": "lint-staged",
+    "check": "pnpm lint && pnpm lint:css && pnpm format:check && pnpm typecheck && pnpm test:all && pnpm build"
   },
   "devDependencies": {
     "@changesets/cli": "3.0.3",
-    "oxlint": "^1.87.0",
-    "prettier": "^3.9.9"
+    "lefthook": "2.2.4",
+    "lint-staged": "17.6.2",
+    "oxlint": "1.95.0",
+    "oxlint-plugin-eslint": "1.95.0",
+    "prettier": "^3.9.9",
+    "stylelint": "17.16.0"
   }
 }

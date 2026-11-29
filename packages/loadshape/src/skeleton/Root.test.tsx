@@ -45,14 +45,18 @@ test('merges className, style and event handlers with the render element', async
     <Root
       loading={false}
       render={
-        <section
+        <button
+          type="button"
+          aria-label="Run"
           className="layout"
+          // oxlint-disable-next-line eslint-js/no-restricted-syntax -- This fixture verifies the public style prop merge.
           style={{ padding: 8 }}
           onClick={renderClick}
           data-testid="root"
         />
       }
       className="card"
+      // oxlint-disable-next-line eslint-js/no-restricted-syntax -- This is the second input to the style merge under test.
       style={{ margin: 4 }}
       onClick={rootClick}
     />,
