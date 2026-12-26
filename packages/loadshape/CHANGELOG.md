@@ -1,5 +1,11 @@
 # loadshape
 
+## 0.2.7
+
+### Patch Changes
+
+- 2de51fa: Respect explicit `children={null}` when overriding content from `render`. Keep decorative `RouteProgress` elements and their descendants out of the focus order during and between transitions.
+
 ## 0.2.6
 
 ### Patch Changes
