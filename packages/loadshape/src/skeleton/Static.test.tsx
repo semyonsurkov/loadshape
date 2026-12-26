@@ -16,7 +16,12 @@ test('marks its contents as static and keeps them out of the skeleton', () => {
 test('renders a custom element, merges props and forwards the ref', () => {
   const ref = createRef<HTMLElement>();
 
-  render(<Static ref={ref} render={<h2 className="title">Static</h2>} id="heading" />);
+  const { rerender } = render(
+    // oxlint-disable-next-line jsx-a11y/heading-has-content -- Static supplies the heading text through children.
+    <Static ref={ref} render={<h2 className="title" />} id="heading">
+      Static
+    </Static>,
+  );
 
   const heading = screen.getByRole('heading', { name: 'Static' });
 
@@ -25,4 +30,7 @@ test('renders a custom element, merges props and forwards the ref', () => {
   expect(heading).toHaveAttribute('id', 'heading');
   expect(heading).toHaveAttribute('data-skeleton-static');
   expect(ref.current).toBe(heading);
+
+  rerender(<Static render={<h2>Fallback</h2>} />);
+  expect(screen.getByRole('heading', { name: 'Fallback' })).toBe(heading);
 });
