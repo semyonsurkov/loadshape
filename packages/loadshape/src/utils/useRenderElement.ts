@@ -104,6 +104,6 @@ export function useRenderElement(
     className: className || undefined,
     style: own.style || props.style ? { ...own.style, ...props.style } : undefined,
     ref,
-    children: state.children ?? props.children ?? own.children,
+    children: state.children ?? (props.children === undefined ? own.children : props.children),
   });
 }
