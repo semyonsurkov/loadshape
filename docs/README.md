@@ -2,7 +2,8 @@
 
 [English](README.md) · [Русский](README.ru.md)
 
-- [API and examples](../packages/loadshape/README.md) cover installation, components, CSS variables, and limitations.
+- [API and examples](api.md) cover installation, components, CSS variables, and limitations.
+- [Skeleton benchmark](../benchmarks/skeleton/README.md) explains how to measure bundle size, loading and motion.
 - [Development](development.md) covers workspace commands, versioning, and packaging.
 - [Testing](testing.md) describes the test levels and React 18/19 matrix.
 - [Playground verification](verification.md) reproduces the Card loading journey and preserves evidence.

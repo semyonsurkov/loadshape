@@ -13,4 +13,4 @@ npm run dev
 загрузки. После загрузки Posts нажми Refresh: карточки останутся видимыми, а статус сообщит об
 обновлении. Подставные данные не сохраняются в кеш запроса; скелетон включается через isPlaceholderData.
 
-Доступны [английская версия](README.md) и [API loadshape](../../packages/loadshape/README.ru.md).
+Доступны [английская версия](README.md) и [API loadshape](../../docs/api.ru.md).

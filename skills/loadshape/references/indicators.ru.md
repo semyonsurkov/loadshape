@@ -15,4 +15,4 @@ Spinner наследует текущий цвет и размер 1em. Резе
 Адаптер `loadshape/tanstack-router` требует optional peer `@tanstack/react-router` версии
 `^1.170.41` и размещения внутри RouterProvider; он сам получает pending и сбрасывает задержку
 при изменении адреса. При reduced-motion полоса неподвижна и занимает полную ширину. Примеры,
-CSS-переменные и детали доступны в [README пакета](https://github.com/semyonsurkov/loadshape/blob/main/packages/loadshape/README.ru.md#routeprogress).
+CSS-переменные и детали доступны в [справке](https://github.com/semyonsurkov/loadshape/blob/main/docs/api.ru.md#routeprogress).

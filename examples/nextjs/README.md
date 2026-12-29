@@ -13,4 +13,4 @@ Choose Posts, Empty, Error, or Disabled. The simulated 1.2-second response shows
 initial load. With Posts loaded, press Refresh: the previous data remains visible until the next
 response. CSS is imported once in the root layout, and the interactive demo is a client component.
 
-See the [Russian guide](README.ru.md) and [loadshape API](../../packages/loadshape/README.md).
+See the [Russian guide](README.ru.md) and [loadshape API](../../docs/api.md).

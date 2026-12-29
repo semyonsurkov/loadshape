@@ -13,4 +13,4 @@ Choose Posts, Empty, Error, or Disabled. The 1.2-second delay makes the initial 
 With Posts loaded, press Refresh: the cached cards remain visible while a status announces the refresh.
 Placeholder data is never persisted to the query cache; `isPlaceholderData` enables the skeleton.
 
-See the [Russian guide](README.ru.md) and [loadshape API](../../packages/loadshape/README.md).
+See the [Russian guide](README.ru.md) and [loadshape API](../../docs/api.md).

@@ -2,7 +2,7 @@
 
 [English](skeleton.md) · [Русский](skeleton.ru.md)
 
-Подробные примеры и контракт Root, Static и Repeat находятся в [README пакета](https://github.com/semyonsurkov/loadshape/blob/main/packages/loadshape/README.ru.md#skeleton).
+Подробные примеры и контракт Root, Block, Static и Repeat находятся в [справке](https://github.com/semyonsurkov/loadshape/blob/main/docs/api.ru.md#skeleton).
 Подключи CSS один раз. Передавай loading в Skeleton.Root и `aria-busy` в окружающий контейнер:
 Root становится inert и исчезает из дерева доступности. Через `render` используй допустимый
 элемент для таблицы или списка; пользовательский компонент должен передавать атрибуты и ref в DOM.
@@ -19,4 +19,4 @@ Skeleton.Static сохраняет всё своё поддерево. Разм�
 Резервируй размеры изображений и оформляй поля средствами приложения: неоформленные элементы
 в WebKit могут изменить размер при закраске. SVG остаётся видимым; графику целиком из SVG может
 понадобиться отдельное состояние загрузки. Кнопка отмены остаётся вне inert Root. CSS-переменные
-и reduced-motion описаны в [API](https://github.com/semyonsurkov/loadshape/blob/main/packages/loadshape/README.ru.md#css-переменные).
+и reduced-motion описаны в [API](https://github.com/semyonsurkov/loadshape/blob/main/docs/api.ru.md#css-переменные).

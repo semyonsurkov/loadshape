@@ -3,7 +3,7 @@
 [English](SKILL.md) · [Русский](SKILL.ru.md)
 
 Подключай состояния загрузки к существующим компонентам React 18 и 19, сохраняя их разметку,
-данные, токены и поведение ошибок. Полные контракты описаны в [API пакета](https://github.com/semyonsurkov/loadshape/blob/main/packages/loadshape/README.ru.md).
+данные, токены и поведение ошибок. Полные контракты описаны в [API пакета](https://github.com/semyonsurkov/loadshape/blob/main/docs/api.ru.md).
 
 ## Подготовка
 

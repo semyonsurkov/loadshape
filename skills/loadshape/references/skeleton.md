@@ -114,7 +114,7 @@ Use project tokens to override these variables on the application or a particula
 | `--loadshape_delay`          | `150ms`                   | Shared appearance delay |
 | `--skeleton_delay`           | shared delay              | Local appearance delay  |
 | `--skeleton_color`           | derived from currentColor | Bone color              |
-| `--skeleton_duration`        | `1.4s`                    | Shimmer duration        |
+| `--skeleton_duration`        | `1.75s`                   | Sweep 80%, rest 20%     |
 | `--skeleton_shimmer_opacity` | `0.35`                    | Shimmer opacity         |
 
 Reduced-motion disables shimmer and preserves the appearance delay.
