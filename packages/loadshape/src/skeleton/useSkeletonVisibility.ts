@@ -1,28 +1,34 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import { observeVisibility } from './observeVisibility';
 
-export function useSkeletonVisibility(loading: boolean): (element: HTMLElement | null) => void {
-  const node = useRef<HTMLElement | null>(null);
-  const enabled = useRef(false);
-  const stop = useRef<(() => void) | undefined>(undefined);
+function createVisibility() {
+  let node: HTMLElement | null = null;
+  let enabled = false;
+  let stop: (() => void) | undefined;
 
+  function ref(element: HTMLElement | null) {
+    stop?.();
+    node = element;
+    stop = enabled && element ? observeVisibility(element) : undefined;
+  }
+
+  function enable(active: boolean) {
+    enabled = active;
+    ref(node);
+  }
+
+  return [ref, enable] as const;
+}
+
+export function useSkeletonVisibility(loading: boolean): (element: HTMLElement | null) => void {
   // Стабильный внутренний ref сохраняет подключение refs приложения при смене loading.
-  const ref = useCallback((element: HTMLElement | null) => {
-    stop.current?.();
-    stop.current = undefined;
-    node.current = element;
-    if (element && enabled.current) stop.current = observeVisibility(element);
-  }, []);
+  const [ref, enable] = useMemo(() => createVisibility(), []);
 
   useEffect(() => {
-    enabled.current = loading;
-    if (loading && node.current) stop.current = observeVisibility(node.current);
-    return () => {
-      enabled.current = false;
-      stop.current?.();
-      stop.current = undefined;
-    };
-  }, [loading]);
+    if (!loading) return;
+    enable(true);
+    return () => enable(false);
+  }, [loading, enable]);
 
   return ref;
 }

@@ -25,34 +25,28 @@ const EVENT_HANDLER = /^on[A-Z]/;
  * этого подписка из него (например, observer.disconnect) копилась бы с каждым рендером.
  */
 function mergeRefs(refs: Array<Ref<unknown> | undefined>): RefCallback<unknown> {
-  let cleanups: Array<() => void> = [];
+  const cleanups: Array<() => void> = [];
   const cleanup = () => {
-    const pending = cleanups;
-    cleanups = [];
-    for (const dispose of pending) dispose();
+    for (const dispose of cleanups.splice(0)) dispose();
   };
 
   return (node) => {
     cleanup();
     if (node === null) return;
 
-    cleanups = refs.flatMap((ref) => {
+    for (const ref of refs) {
       if (typeof ref === 'function') {
         const dispose = ref(node);
-        return [typeof dispose === 'function' ? dispose : () => ref(null)];
-      }
-      if (ref) {
+        cleanups.push(typeof dispose === 'function' ? dispose : () => ref(null));
+      } else if (ref) {
         // @types/react 18 объявляет current у RefObject только для чтения, хотя React пишет его.
         const objectRef = ref as { current: unknown };
         objectRef.current = node;
-        return [
-          () => {
-            objectRef.current = null;
-          },
-        ];
+        cleanups.push(() => {
+          objectRef.current = null;
+        });
       }
-      return [];
-    });
+    }
     // React 18 calls ref(null); React 19 can invoke the returned cleanup instead.
     if (IS_REACT_19) return cleanup;
   };
@@ -93,8 +87,7 @@ export function useRenderElement(
   // Reading props.ref warns in React 18; reading element.ref warns in React 19.
   const ownRef = IS_REACT_19 ? own.ref : (element as unknown as { ref?: Ref<unknown> }).ref;
   const ref = useMemo(
-    () =>
-      ownRef || props.ref || internalRef ? mergeRefs([ownRef, props.ref, internalRef]) : undefined,
+    () => (ownRef || props.ref ? mergeRefs([ownRef, props.ref, internalRef]) : internalRef),
     [ownRef, props.ref, internalRef],
   );
 

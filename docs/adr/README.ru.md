@@ -14,4 +14,9 @@
 - [0010. Поддержка React 18 и 19 одним пакетом](0010-react-18-and-19-compatibility.ru.md) — accepted
 - [0011. Skeleton.Repeat повторяет шаблон без управления данными и раскладкой](0011-skeleton-repeat-without-layout-or-data.ru.md) — accepted
 - [0012. Тестовый стек: Vitest, Testing Library и Browser Mode на Playwright](0012-test-stack.ru.md) — accepted
-- [0013. Приостанавливать мерцание вне экрана общим IntersectionObserver](0013-pause-offscreen-skeleton-shimmer.ru.md)
+- [0013. Приостанавливать мерцание вне экрана общим IntersectionObserver](0013-pause-offscreen-skeleton-shimmer.ru.md) — accepted
+- [0014. Синхронизировать мерцание внутри одного корня](0014-share-skeleton-motion.ru.md) — accepted
+- [0015. Ограничить частоту мерцания в больших группах](0015-step-shimmer-for-large-groups.ru.md) — superseded by [ADR-0018](0018-rest-between-sweeps.ru.md)
+- [0016. Добавить отдельные импорты скелетона](0016-skeleton-imports.ru.md) — accepted
+- [0017. Добавить Skeleton.Block для div](0017-skeleton-block.ru.md) — accepted
+- [0018. Добавить паузу между проходами блика](0018-rest-between-sweeps.ru.md) — accepted

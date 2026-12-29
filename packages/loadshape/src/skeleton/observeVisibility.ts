@@ -1,9 +1,6 @@
-const ANIMATION_STATE = '--_skeleton_animation_state';
+const ANIMATION_STATE = '--_skeleton_play';
 
-type ObservedDocument = {
-  observer: IntersectionObserver;
-  targets: Map<HTMLElement, number>;
-};
+type ObservedDocument = [observer: IntersectionObserver, targets: Map<Element, number>];
 
 const documents = new WeakMap<Document, ObservedDocument>();
 
@@ -14,27 +11,27 @@ export function observeVisibility(node: HTMLElement): (() => void) | undefined {
 
   let group = documents.get(document);
   if (!group) {
-    const targets = new Map<HTMLElement, number>();
+    const targets = new Map<Element, number>();
     const observer = new Observer((entries) => {
-      for (const entry of entries) {
-        const target = entry.target as HTMLElement;
+      for (const { target, boundingClientRect, isIntersecting } of entries) {
         if (!targets.has(target)) continue;
         // У display: contents нет бокса для наблюдения, хотя его дети могут быть видимы.
-        const noBox = entry.boundingClientRect.width === 0 && entry.boundingClientRect.height === 0;
-        target.style.setProperty(
+        (target as HTMLElement).style.setProperty(
           ANIMATION_STATE,
-          entry.isIntersecting || noBox ? 'running' : 'paused',
+          isIntersecting || (!boundingClientRect.width && !boundingClientRect.height)
+            ? ''
+            : 'paused',
         );
       }
     });
-    group = { observer, targets };
+    group = [observer, targets];
     documents.set(document, group);
   }
 
-  const { observer, targets } = group;
+  const [observer, targets] = group;
   const subscribers = targets.get(node) ?? 0;
   targets.set(node, subscribers + 1);
-  if (subscribers === 0) observer.observe(node);
+  if (!subscribers) observer.observe(node);
 
   let subscribed = true;
   return () => {
@@ -45,12 +42,13 @@ export function observeVisibility(node: HTMLElement): (() => void) | undefined {
       targets.set(node, remaining);
       return;
     }
-    observer.unobserve(node);
     targets.delete(node);
-    node.style.removeProperty(ANIMATION_STATE);
-    if (targets.size === 0) {
+    node.style.setProperty(ANIMATION_STATE, '');
+    if (targets.size) {
+      observer.unobserve(node);
+    } else {
       observer.disconnect();
-      documents.delete(document);
+      observer.takeRecords();
     }
   };
 }

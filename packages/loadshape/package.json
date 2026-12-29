@@ -17,6 +17,15 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./skeleton": {
+      "source": "./src/skeleton/index.ts",
+      "types": "./dist/skeleton/index.d.ts",
+      "default": "./dist/skeleton/index.js"
+    },
+    "./skeleton.css": {
+      "source": "./src/skeleton.css",
+      "default": "./dist/skeleton.css"
+    },
     "./styles.css": {
       "source": "./src/styles.css",
       "default": "./dist/styles.css"
@@ -74,6 +83,11 @@
         "types": "./dist/index.d.ts",
         "default": "./dist/index.js"
       },
+      "./skeleton": {
+        "types": "./dist/skeleton/index.d.ts",
+        "default": "./dist/skeleton/index.js"
+      },
+      "./skeleton.css": "./dist/skeleton.css",
       "./styles.css": "./dist/styles.css",
       "./tanstack-router": {
         "types": "./dist/tanstack-router.d.ts",

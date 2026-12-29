@@ -8,7 +8,7 @@ import {
   type Ref,
 } from 'react';
 import { useSkeletonVisibility } from './useSkeletonVisibility';
-import { IS_REACT_19 } from '../utils/reactVersion';
+import { LOADING_STATE } from './loadingState';
 import { useRenderElement, type RenderElement } from '../utils/useRenderElement';
 
 export interface RootProps extends HTMLAttributes<HTMLElement> {
@@ -19,10 +19,7 @@ export interface RootProps extends HTMLAttributes<HTMLElement> {
   ref?: Ref<HTMLElement>;
 }
 
-const LOADING_STATE = {
-  'data-skeleton': 'loading',
-  inert: IS_REACT_19 ? true : '',
-} as const;
+const DEFAULT_ROOT = <div />;
 
 /**
  * На время загрузки корень получает inert: заглушка не берёт фокус и не читается скринридером.
@@ -32,7 +29,7 @@ const LOADING_STATE = {
 export const Root: ForwardRefExoticComponent<
   PropsWithoutRef<RootProps> & RefAttributes<HTMLElement>
 > = forwardRef<HTMLElement, RootProps>(function Root(
-  { loading, render = <div />, ...props }: RootProps,
+  { loading, render = DEFAULT_ROOT, ...props }: RootProps,
   ref,
 ): ReactElement {
   const visibilityRef = useSkeletonVisibility(loading);

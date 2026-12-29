@@ -9,11 +9,11 @@ const SNAKE = '^[a-z][a-z0-9]*(_[a-z0-9]+)*$';
 const config = {
   overrides: [
     {
-      files: ['packages/loadshape/src/styles.css'],
+      files: ['packages/loadshape/src/skeleton.css'],
       rules: {
-        // ADR 0003 and 0013 reserve these private properties for painting and visibility.
+        // ADR 0003, 0013 and 0014 reserve these private properties for painting and visibility.
         'custom-property-pattern': [
-          '^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*|_skeleton_(paint|animation_state))$',
+          '^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*|_skeleton_(play|delay|h|a|b|mask|x))$',
         ],
       },
     },

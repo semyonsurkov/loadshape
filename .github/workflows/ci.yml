@@ -20,7 +20,7 @@ jobs:
       - run: pnpm check
       - run: pnpm --filter loadshape pack --pack-destination /tmp
       - run: pnpm dlx publint@0.3.25 /tmp/loadshape-*.tgz
-      - run: pnpm dlx @arethetypeswrong/cli@0.18.5 /tmp/loadshape-*.tgz --profile esm-only --exclude-entrypoints ./styles.css
+      - run: pnpm dlx @arethetypeswrong/cli@0.18.5 /tmp/loadshape-*.tgz --profile esm-only --exclude-entrypoints ./styles.css ./skeleton.css
 
   test:
     runs-on: ubuntu-latest
